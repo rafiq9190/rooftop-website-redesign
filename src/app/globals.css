@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Elm Forest design tokens — see docs/design-system.md */
+@theme {
+  --color-navy-950: #0a1828;
+  --color-navy-900: #12263f;
+  --color-navy-700: #1c3657;
+  --color-navy-line: #2a4160;
+  --color-chartreuse-400: #c8d23f;
+  --color-chartreuse-500: #b5bf2e;
+  --color-cream: #faf7f0;
+  --color-sand: #ede6d8;
+  --color-line: #e2d9c8;
+  --color-stone: #c9bfae;
+  --color-slate-600: #4a5563;
+  --color-slate-400: #7b8594;
+  --color-mist: #dce3ec;
+  --color-mist-dim: #9aa8ba;
+  --color-success: #2f6b45;
+  --color-success-tint: #e3efe7;
+  --color-danger: #b42318;
+  --color-danger-tint: #fdecea;
+  --color-clay: #b4532a;
+  --color-photo: #d9d0bf;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  --font-numeral: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-btn: 12px;
+  --radius-card: 18px;
+
+  --shadow-md: 0 8px 24px rgb(10 24 40 / 0.08);
+  --shadow-lg: 0 24px 48px rgb(10 24 40 / 0.12);
+
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-cream text-navy-900 font-sans antialiased;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy-900);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-chartreuse-400);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-8 xl:px-12;
+}
+
+@utility eyebrow {
+    @apply font-display text-[13px] font-bold uppercase tracking-[0.08em] text-slate-600 md:text-sm;
+}
+
+@utility h2 {
+    @apply font-display text-[30px] font-extrabold leading-[1.1] tracking-[-0.015em] md:text-[44px] md:leading-[1.08];
+}
+
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-btn)] px-6 font-display text-base font-bold no-underline transition-[background-color,color,transform] duration-200 active:scale-[0.98];
+}
+
+@utility btn-primary {
+    @apply btn bg-chartreuse-400 text-navy-900 hover:bg-chartreuse-500;
+}
+
+@utility btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-700;
+}
+
+@utility btn-outline {
+    @apply btn border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
+}
+
+@utility btn-outline-light {
+    @apply btn border-2 border-white text-white hover:bg-white hover:text-navy-900;
+}
+
+@utility link-arrow {
+    @apply font-display font-bold underline underline-offset-4 hover:no-underline;
+}
+
+@utility field-label {
+    @apply font-bold text-base;
+}
+
+@utility field-input {
+    @apply h-14 w-full rounded-[10px] border-[1.5px] border-slate-400 bg-white px-4 text-[17px] text-navy-900 placeholder:text-slate-600/80 focus-visible:border-navy-900 focus-visible:outline-chartreuse-400;
+}
+
+@utility chip {
+    @apply flex min-h-[56px] cursor-pointer items-center rounded-[var(--radius-btn)] border-2 px-4 text-left font-display text-base font-bold transition-colors duration-200;
+}
+
+@utility chip-off {
+    @apply border-stone bg-white text-navy-900 hover:border-navy-900;
+}
+
+@utility chip-on {
+    @apply border-navy-900 bg-navy-900 text-white;
+}
+
+/* Hero headline: CSS-only masked reveal (runs on first paint, no JS, no layout shift) */
+@keyframes line-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+.mask-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.mask-line > span { display: inline-block; animation: line-rise 700ms var(--ease-out-soft) both; }
+.mask-line:nth-child(2) > span { animation-delay: 90ms; }
+.mask-line:nth-child(3) > span { animation-delay: 180ms; }
+
+@keyframes drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+.hero-drift { animation: drift 12s var(--ease-out-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-line > span, .hero-drift { animation: none; }
+}

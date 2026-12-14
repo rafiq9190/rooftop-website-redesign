@@ -5,7 +5,7 @@
   "description": "Independent redesign concept for J-Conn Roofing & Repair Service, Inc. by Rivora Solutions (not commissioned).",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
